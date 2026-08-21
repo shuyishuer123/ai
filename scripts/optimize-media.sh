@@ -3,8 +3,8 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# README thumbnails do not need source-resolution PNGs. WebP reduces transfer
-# size while retaining alpha and is rendered natively by GitHub.
+# README thumbnails do not need source-resolution raster images. WebP reduces
+# transfer size while retaining alpha and is rendered natively by GitHub.
 while IFS= read -r -d '' source; do
   target="${source%.*}.webp"
   temp="$(mktemp "${target}.XXXXXX.webp")"
@@ -13,7 +13,7 @@ while IFS= read -r -d '' source; do
     -c:v libwebp -quality 85 -compression_level 6 "$temp"
   mv "$temp" "$target"
   rm "$source"
-done < <(find "$repo_root/assets/reference-images" -type f \( -name '*.png' -o -name '*.jpeg' \) -print0)
+done < <(find "$repo_root/assets/reference-images" -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \) -print0)
 
 # Re-encode examples for repository browsing: cap long edge at 1280px and use
 # web-friendly H.264/AAC with metadata moved to the front of the file.
